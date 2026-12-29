@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "The Seven-Digit Rigidity Theorem: Unique Recovery of the Plastic and Quartic Constants from Shared Information"
+  description: >-
+    Can shared information identify the plastic and quartic constants of
+    Pisot Dimensional Theory (PDT)? Evaluate all 128 seven-place binary words
+    in two real bases greater than one.
+    Join two words when either evaluation agrees, and count connected components.
+    This counts the labels of the finest partition recoverable from either reading.
+    Among all real pairs, the count is 23 precisely for the unordered pair of
+    roots above one of X^3-X-1 and X^4-X-1. Even the entire sequence of
+    counts through six places fails to identify the pair. The attainable
+    seven-place counts at most 23 are exactly 11, 13, 15, 16, 19 and 23.
+    We also relate the count to a cubic discriminant and two quartic
+    resultants, recover the cubic derivative and the expression (2q-1)/q^2
+    from a single change of word, and classify simultaneous six-place
+    collisions at residues 10 and 12 modulo 23. The proof covers the real
+    parameter space by certified polynomial inequalities and verifies the
+    remaining finite component counts with matching upper and lower bounds.
+    The README interprets the full common label as a shared index in
+    Arithmetic Tensor Geometry (ATG). The Lean statements establish the
+    class counts and arithmetic identities.
+  authors: ["Stephanie Alexander"]
+  responsible_maintainers: ["Stephanie Alexander"]
+  license: "MIT"
+classification:
+  arxiv: ["math.NT", "math.CO", "cs.IT"]
+  msc2020: ["11K16", "05A18", "05C40", "11C08"]
+sources:
+  - title: "Seven digits and the number 23"
+    authors: ["Stephanie Alexander"]
+    type: "other"
+    id: "PDT_Seven_Digits_and_23.pdf"
+    location: "Private working note of 29 December 2026, pages 1–3 and the six-place rival on page 5"
+    relationship: "formalizes"
+    note: >-
+      The investigator's AI-assisted preliminary note proposed the inverse theorem,
+      a six-place obstruction and arithmetic identities. The private note is not
+      an independent verification. The public statements and proofs stand alone.
+      This formalization replaces the note's search for signed polynomial divisors
+      by an interval argument and adds the attainable lower spectrum. Scope and
+      differences are detailed in the README.
+    author_endorsement: "participated"
+  - title: "Arithmetic Geometry at the Pisot Boundary: Galois Groups, Class Fields, and Implications for Physical Geometry and Loop Quantum Gravity"
+    authors: ["Stephanie Alexander"]
+    type: "paper"
+    id: "doi:10.5281/zenodo.19561374"
+    relationship: "background"
+    location: "Companion repository, Results Verified, https://github.com/stalex444/pdt-arithmetic-geometry"
+    note: "Context for the PDT cubic and quartic equations. The inverse theorem allows all real bases above one."
+  - title: "Arithmetic tensor geometry"
+    authors: ["OpenAI"]
+    type: "paper"
+    id: "https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+    location: "Page 2, diagonal shared indices and two-site weight"
+    relationship: "background"
+    note: "Supplies the shared-index interpretation in the README. The formal proof computes the number of common labels independently of the site geometry."
+  - title: "Common information is far less than mutual information"
+    authors: ["Péter Gács", "János Körner"]
+    type: "paper"
+    id: "https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf"
+    location: "Problems of Control and Information Theory 2 (1973), 119–162"
+    relationship: "background"
+    note: "Context for the maximal common function. No coding theorem is assumed."
+  - title: "Common Randomness Principles of Secrecy"
+    authors: ["Himanshu Tyagi"]
+    type: "other"
+    id: "https://web.eng.ucsd.edu/~htyagi/tyagi-thesis13.pdf"
+    location: "Section 2.5, discussion preceding Theorem 2.3"
+    relationship: "background"
+    note: "The partition is a deterministic common part. Its range size is counted here."
+  - title: "Entropy of Bernoulli convolutions and uniform exponential growth for linear groups"
+    authors: ["Emmanuel Breuillard", "Péter P. Varjú"]
+    type: "paper"
+    id: "arXiv:1510.04043"
+    location: "Introduction, finite random sums and entropy"
+    relationship: "background"
+    note: "Context for exact overlaps in one-base digit sums. No entropy estimate is used."
+  - title: "Dimensional origin of Newton's constant, gravity correction calculation"
+    authors: ["Stephanie Alexander"]
+    type: "other"
+    id: "https://github.com/stalex444/dimensional-origin-Newton/blob/main/gravity_correction.py"
+    location: "Displayed identity for the factor (2Q-1)/Q^2"
+    relationship: "background"
+    note: "Motivation for the rational expression. Only polynomial identities are asserted here."
+related_formalizations:
+  - id: "https://github.com/stalex444/arithmetic-of-time-finite-resolution"
+    relationship: "other"
+    note: >-
+      Earlier work on exact coincidence in selected single bases and translated grids.
+      The present code uses the same digit order and removes a common nonzero factor.
+      It develops the two-base quotient and real-parameter inverse problem independently.
+  - id: "https://www.nerini.org/infotheorylib/docs/InfoTheoryLib/Network/CommonInformation.html"
+    relationship: "independent"
+    note: >-
+      InfoTheoryLib treats the common part via the bipartite support graph.
+      This project takes a quotient of finite words and imports no InfoTheoryLib code.
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        The investigator proposed the arithmetic and information-sharing question.
+        The agent developed the interval proof, searched for chains, generated
+        tables in Python, wrote the Lean modules and documentation, and tested them.
+        Lean proves the coverage and checks all numerical certificates internally.
+        No external computation is imported as an axiom.
+status:
+  scope: "Eight compared results on finite binary words, two real bases and arithmetic consequences."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Seven.inverse"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Seven.low_spectrum"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Seven.sharpness"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+fidelity:
+  divergences: >-
+    The analytic cover avoids a minimal-polynomial enumeration. The modular
+    calculation classifies simultaneous residue collisions. The arithmetic
+    calculation uses resultants, without a separate number-field norm API.
+    The longer-word stabilization argument and the separate criterion
+    equating three unsigned invariants across algebraic integers are outside
+    this submission. No empirical interpretation is part of the result.
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    Local automated verification is documented in VERIFICATION.md.
+    Independent mathematical review and human sign-off on the final Lean
+    statements have not been recorded. Novelty is unknown.

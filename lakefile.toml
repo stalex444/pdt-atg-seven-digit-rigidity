@@ -1,0 +1,16 @@
+name = "seven_digit_records"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "Bounds", "Roots", "Pairs", "Tables", "Basic", "Bern", "Chains", "Ordinary",
+         "Zone0", "Zone1", "Zone2", "Zone3", "Zone4", "Zone5", "Zone6", "Zone7"]

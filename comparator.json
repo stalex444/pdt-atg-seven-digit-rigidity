@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Seven.inverse",
+    "Seven.unique_pair",
+    "Seven.low_spectrum",
+    "Seven.sharpness",
+    "Seven.arithmetic",
+    "Seven.transition",
+    "Seven.residue_pairs",
+    "Seven.isolated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

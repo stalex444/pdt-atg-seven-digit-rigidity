@@ -1,0 +1,8 @@
+'Seven.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.unique_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.low_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.residue_pairs' depends on axioms: [propext, Quot.sound]
+'Seven.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
