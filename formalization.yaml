@@ -8,7 +8,7 @@ project:
     in two real bases greater than one.
     Join two words when either evaluation agrees, and count connected components.
     This counts the labels of the finest partition recoverable from either reading.
-    Among all real pairs, the count is 23 precisely for the unordered pair of
+    Among all real bases above one, the count is 23 precisely for the unordered pair of
     roots above one of X^3-X-1 and X^4-X-1. Even the entire sequence of
     counts through six places fails to identify the pair. The attainable
     seven-place counts at most 23 are exactly 11, 13, 15, 16, 19 and 23.
@@ -60,9 +60,16 @@ sources:
     authors: ["Péter Gács", "János Körner"]
     type: "paper"
     id: "https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf"
-    location: "Problems of Control and Information Theory 2 (1973), 119–162"
+    location: "Problems of Control and Information Theory 2(2) (1973), 149–162"
     relationship: "background"
     note: "Context for the maximal common function. No coding theorem is assumed."
+  - title: "A Nonstochastic Information Theory for Communication and State Estimation"
+    authors: ["Girish N. Nair"]
+    type: "paper"
+    id: "arXiv:1112.3471"
+    location: "Section III.C, Definition 3.3 and Corollary 3.1"
+    relationship: "background"
+    note: "The logarithm of the number of components is maximin information. This interpretation in the README is separate from the Lean proof of the inverse theorem."
   - title: "Common Randomness Principles of Secrecy"
     authors: ["Himanshu Tyagi"]
     type: "other"
@@ -77,6 +84,13 @@ sources:
     location: "Introduction, finite random sums and entropy"
     relationship: "background"
     note: "Context for exact overlaps in one-base digit sums. No entropy estimate is used."
+  - title: "Chaos in the Order of Finite Bernoulli Convolutions"
+    authors: ["Nadav Shrayer"]
+    type: "paper"
+    id: "arXiv:2607.08676"
+    location: "Abstract, crossings and order of finite binary expansions"
+    relationship: "background"
+    note: "Studies crossings as a single base varies. The inverse problem here uses two equality partitions on the same words."
   - title: "Dimensional origin of Newton's constant, gravity correction calculation"
     authors: ["Stephanie Alexander"]
     type: "other"

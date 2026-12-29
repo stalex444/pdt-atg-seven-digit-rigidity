@@ -8,7 +8,7 @@
 
 **Can a single count identify two unknown real numbers?** For the two bases studied in [Pisot Dimensional Theory (PDT)](https://github.com/stalex444/pdt-arithmetic-geometry), seven binary digits suffice.
 
-Two observers receive readings of the same seven-bit word. One sees its value in base $a$, the other in base $b$. They agree on a rule beforehand and then work without communicating. For each of the 128 possible words, their labels must agree. How many distinct labels can they use across all the words?
+Two observers receive readings of the same seven-bit word. One sees its value in base $a$, the other in base $b$, with $a,b>1$ real. They agree on a rule beforehand and then work without communicating. For each of the 128 possible words, their labels must agree. How many distinct labels can they use across all the words?
 
 Call the largest possible number of labels $K_7(a,b)$. Starting with the plastic constant $\rho$ and quartic root $Q$ gives 23. **The calculation also works backwards.** Knowing only that the maximum is 23 determines both bases, up to exchange.
 
@@ -63,7 +63,7 @@ A second comparison shows why the seventh digit matters. Let $s>1$ satisfy $s^4=
 | $\rho,Q$ | 1 | 2 | 4 | 8 | 14 | 20 | 23 | **23** |
 | $\rho,s$ | 1 | 2 | 4 | 8 | 14 | 20 | 23 | **19** |
 
-Even knowing the entire sequence through six digits leaves at least these two possibilities. At seven digits, the count 23 alone eliminates every rival. This is the sense in which seven is sharp. The comparison concerns counts, and the underlying partitions may differ earlier.
+Even knowing the entire sequence through six digits leaves at least these two possibilities. At seven digits, the count 23 alone eliminates every rival. **Seven is sharp for the counts.** The partitions themselves already differ at five digits. For instance, words 3 and 16 belong to the same class for $\rho,Q$ and to different classes for $\rho,s$, although both partitions have 20 classes.
 
 The proof also classifies **every attainable seven-digit count at most 23**. The complete list is $11,13,15,16,19,23$. Each occurs, so the minimum is 11. The distinctive feature of 23 is that it identifies the PDT pair and also occurs in the arithmetic of both defining polynomials.
 
@@ -93,9 +93,11 @@ The two words here have **six** digits. The **seventh** digit enters the inverse
 
 ## How PDT and ATG meet
 
+The count has an established information-theoretic meaning. Let $U=P_w(a)$ and $V=P_w(b)$ as $w$ ranges over all 128 words. [Nair's Definition 3.3 and Corollary 3.1](https://arxiv.org/pdf/1112.3471#page=5) connect pairs of readings through steps that keep either coordinate fixed. This is exactly the rule for joining words here. Repeated pairs of readings give the same point, and each step between points lifts to a link between words. Nair's **maximin information** is therefore $I_{\ast}(U,V)=\log_2 K_7(a,b)$ bits, with no probabilities required.
+
 Place the observers at two sites a fixed distance $L>0$ apart. Give each common class a basis label $e_j$ at both sites. With $d=K_7(a,b)$, the two-site diagonal tensor represents the complete shared label. The [ATG definition of a shared index](https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2) gives
 
-$$D(d)=\sum_{j=1}^{d} e_j\otimes e_j,\qquad w(D(d))=L\log_2 d.$$
+$$D(d)=\sum_{j=1}^{d} e_j\otimes e_j,\qquad w(D(d))=L\log_2 d=L\,I_{\ast}(U,V).$$
 
 The logarithm is strictly increasing. For the full common label, the inverse theorem therefore has an equivalent expression in terms of weight.
 
@@ -103,7 +105,7 @@ $$w(D(K_7(a,b)))=L\log_2 23\quad\Longleftrightarrow\quad\{a,b\}=\{\rho,Q\}.$$
 
 **Why use the full label?** If both bases are 2, each observer can identify all 128 words. They could agree to group them into 23 labels, or into any smaller number. Only the maximum captures every distinction the two readings can preserve in common.
 
-Lean proves the class count and its converse. The weight formula is an ATG interpretation outside the eight formal statements. It assumes a fixed distance and represents the full label as one shared index. The theorem leaves open which representation a physical interaction implements.
+Lean proves the class count and its converse. The interpretations in terms of maximin information and ATG weight are outside the eight formal statements. The weight formula assumes a fixed distance and represents the full label as one shared index. The theorem leaves open which representation a physical interaction implements.
 
 ## Formal definition
 
@@ -192,7 +194,9 @@ The registry-facing statements are in [Challenge.lean](Challenge.lean). The matc
 
 ## Context, attribution and scope
 
-The inverse problem connects finite digit overlaps with the common part of two observations. [Gács and Körner](https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf) and [Tyagi, Section 2.5](https://web.eng.ucsd.edu/~htyagi/tyagi-thesis13.pdf#page=38) give the information-theoretic context. [Breuillard and Varjú](https://arxiv.org/abs/1510.04043) study entropy and growth for one-base sums. The question here concerns two equality partitions on the same finite set and reconstruction from the cardinality of their join. The proof assumes no probabilistic theorem from these sources.
+The inverse problem connects finite digit overlaps with the common part of two observations. [Gács and Körner](https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf) and [Tyagi, Section 2.5](https://web.eng.ucsd.edu/~htyagi/tyagi-thesis13.pdf#page=38) give the probabilistic context. [Nair's formulation](https://arxiv.org/abs/1112.3471) explains why the logarithm of the number of classes measures shared information even without a probability law.
+
+[Breuillard and Varjú](https://arxiv.org/abs/1510.04043) study entropy and growth for one-base sums. [Shrayer](https://arxiv.org/abs/2607.08676) studies how the order of finite binary expansions changes as the base varies, including the parameters where readings coincide. Here the two equality partitions act on the same set of words. The inverse question asks when the number of classes in their join determines **both** bases. The Lean proof uses no result from these papers.
 
 Alexander's earlier [finite-resolution work](https://github.com/stalex444/arithmetic-of-time-finite-resolution) compares exact coincidences and translated grids for particular bases. The factor $x$ in that reading does not change its equality partition for $x>1$. [InfoTheoryLib](https://www.nerini.org/infotheorylib/docs/InfoTheoryLib/Network/CommonInformation.html) has a Lean common-part formulation using the bipartite support graph. Neither development is a dependency. The [gravity calculation](https://github.com/stalex444/dimensional-origin-Newton/blob/main/gravity_correction.py) motivated the quartic expression. The statements here concern arithmetic alone.
 
@@ -213,3 +217,5 @@ lake comparator --config comparator.json
 The eight deliberate holes in the challenge are the comparison targets. The solution and its supporting modules have no holes. The permitted axioms are propositional extensionality, classical choice and quotient soundness. All finite tests in the proof use kernel reduction. See [VERIFICATION.md](VERIFICATION.md) for the precise local checks and their limits.
 
 For an optional human-readable view, run `python3 tools/read_tables.py`. The reader decodes each byte-packed label table and recomputes connectivity by graph search. It prints the complete seven-place partition for the selected pair. It is separate from the proof.
+
+To check the inverse result without the Lean tables, run [tools/check_inverse.py](tools/check_inverse.py) with Python 3 and SymPy. The [verification notes](VERIFICATION.md) explain how factorization reduces the calculation to 10,296 unordered cases.

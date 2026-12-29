@@ -1,0 +1,9 @@
+con-ron: accepted 10157 declarations, 8 axioms justified by the solution Solution.ndjson (21238 declarations accepted) (--verified)
+con-ron: theorem Seven.inverse justified by the solution
+con-ron: theorem Seven.unique_pair justified by the solution
+con-ron: theorem Seven.low_spectrum justified by the solution
+con-ron: theorem Seven.sharpness justified by the solution
+con-ron: theorem Seven.arithmetic justified by the solution
+con-ron: theorem Seven.transition justified by the solution
+con-ron: theorem Seven.residue_pairs justified by the solution
+con-ron: theorem Seven.isolated justified by the solution
